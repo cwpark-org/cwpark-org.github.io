@@ -91,6 +91,12 @@ collections:
         label: Link to the paper
         required: false
         hint: "The DOI link is best, for example https://doi.org/10.1016/j.cell.2025.09.010"
+      - name: inSubmission
+        label: In submission
+        widget: boolean
+        default: false
+        required: false
+        hint: Submitted manuscripts appear separately and are excluded from publication counts and home page highlights.
       - name: selected
         label: Selected publication
         widget: boolean

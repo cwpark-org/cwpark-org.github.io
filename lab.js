@@ -113,7 +113,7 @@
     if (pubBox) {
       load("publications").then(function (data) {
         var limit = +pubBox.getAttribute("data-limit") || 3;
-        var picks = list(data).filter(function (p) { return p.selected; }).sort(byYear).slice(0, limit);
+        var picks = list(data).filter(function (p) { return p.selected && !p.inSubmission; }).sort(byYear).slice(0, limit);
         pubBox.innerHTML = picks.map(function (p) {
           var url = href(p.url);
           var inner = "<h3>" + rich(p.title) + '</h3><span class="meta">' + esc(p.journal) + " · " + esc(p.year) + "</span>";
@@ -215,6 +215,9 @@
 
   /* ---------- publications ----------------------------------------------- */
   function journalHtml(p) {
+    if (p.inSubmission) {
+      return '<span class="journal">Submitted to <i>' + esc(p.journal) + '</i> · ' + esc(p.year) + '</span>';
+    }
     return '<span class="journal">' + esc(p.journal) + (p.note ? '<i class="pub-note">' + esc(p.note) + "</i>" : "") + "</span>";
   }
 
@@ -242,7 +245,7 @@
       }
 
       if (selBox) {
-        var picks = pubs.filter(function (p) { return p.selected; });
+        var picks = pubs.filter(function (p) { return p.selected && !p.inSubmission; });
         if (!picks.length) hideGroup(selBox);
         selBox.innerHTML = picks.map(function (p) {
           var url = href(p.url);
@@ -256,14 +259,25 @@
         var draw = function (query) {
           var q = String(query || "").trim().toLowerCase();
           var found = !q ? pubs : pubs.filter(function (p) {
-            return [p.title, p.authors, p.journal, p.year, p.note].join(" ").toLowerCase().indexOf(q) !== -1;
+            var status = p.inSubmission ? "In submission Submitted to" : "";
+            return [p.title, p.authors, p.journal, p.year, p.note, status].join(" ").toLowerCase().indexOf(q) !== -1;
           });
-          allBox.innerHTML = found.length
-            ? groupByYear(found, function (p) { return p.year; }).map(function (g) {
-                return '<section class="year-block"><h3 class="year">' + esc(g.year) + '</h3><ul class="pub-items">' + g.items.map(pubItem).join("") + "</ul></section>";
-              }).join("")
-            : '<p class="empty">No publications match “' + esc(query) + "”.</p>";
-          if (count) count.textContent = found.length + (found.length === 1 ? " publication" : " publications");
+          var submissions = found.filter(function (p) { return p.inSubmission; });
+          var published = found.filter(function (p) { return !p.inSubmission; });
+          var groups = groupByYear(published, function (p) { return p.year; });
+          if (submissions.length) groups.unshift({ year: "In submission", items: submissions });
+
+          allBox.innerHTML = groups.map(function (g) {
+            return '<section class="year-block"><h3 class="year">' + esc(g.year) + '</h3><ul class="pub-items">' +
+              g.items.map(pubItem).join("") + "</ul></section>";
+          }).join("") || '<p class="empty">No results for “' + esc(query) + '”.</p>';
+
+          if (count) {
+            var totals = [];
+            if (published.length) totals.push(published.length + (published.length === 1 ? " publication" : " publications"));
+            if (submissions.length) totals.push(submissions.length + (submissions.length === 1 ? " submission" : " submissions"));
+            count.textContent = totals.join(" · ") || "0 results";
+          }
         };
         draw(input ? input.value : "");
         if (input) input.addEventListener("input", function () { draw(input.value); });

@@ -70,7 +70,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .projects,.pub-items,.news-rows{list-style:none;padding:0}
 .projects{margin-top:2rem}
 .projects li{align-items:baseline;padding:1.5rem 0;font-size:1.13rem;border-top:1px solid var(--line)}
-.projects strong{color:var(--blue)}
+.projects h3{color:var(--blue);font-size:1.14rem;font-weight:650}
+.project-period,.project-partner{display:block;color:var(--muted);font-size:.98rem;line-height:1.55;margin-top:.55rem}
+.project-period{font-variant-numeric:tabular-nums}
+.publications .year{font-size:clamp(1.2rem,2vw,1.65rem)}
+.publications .year-block{grid-template-columns:minmax(9rem,18%) minmax(0,1fr)}
+.publications .title{row-gap:1.25rem}
+.publications .find{flex-wrap:wrap}
+.publications .find label{max-width:100%}
 .year-block{display:grid;grid-template-columns:minmax(90px,18%) 1fr;gap:1rem;border-top:1px solid var(--ink);padding:2.6rem 0}
 .year{font-size:1.9rem;line-height:1.1;letter-spacing:-.03em}
 .pub,.news-row{padding:1.55rem 0;border-top:1px solid var(--line)}
