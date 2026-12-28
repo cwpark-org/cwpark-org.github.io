@@ -204,7 +204,7 @@ singletons:
     fields:
       - name: name
         label: Name
-        hint: "Degrees can be added after the name, for example: Chanwook Park, M.D., Ph.D."
+        hint: "Degrees can be added after the name, for example: Chan Wook Park, M.D., Ph.D."
       - name: nameLocal
         label: Name in Korean
         required: false

@@ -30,7 +30,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .identity svg{color:var(--sky);flex-shrink:0;transform:translateY(2px)}
 .identity strong,.foot-id{font-weight:750;letter-spacing:-.045em;font-size:1.57rem}
 .identity span{font-size:.8rem;color:#cfdeea;line-height:1.25;letter-spacing:0;border-left:1px solid #536476;margin-left:10px;padding-left:17px}
-#site-nav{gap:clamp(1.2rem,2.5vw,2.55rem);font-size:1rem;font-weight:500}
+#site-nav{gap:clamp(1rem,2vw,2rem);font-size:1rem;font-weight:500}
 #site-nav a{padding-block:11px;position:relative;line-height:1.4;color:#e3e9f1}
 #site-nav a:hover,.identity:hover,footer a:hover{color:var(--sky)}
 #site-nav a[aria-current]{color:#fff}
@@ -54,6 +54,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .hero+.section{border:0}
 .split,.projects li{display:grid;grid-template-columns:31% 1fr;gap:6%}
 .section-label h2{margin:0 0 1.1rem}
+.lab-photo{display:block;width:100%;max-width:493px;margin-top:1.5rem;color:var(--blue)}
+.lab-photo>span{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.5rem;font-size:.91rem;font-weight:600}
+.lab-photo:hover>span{text-decoration:underline}
 .copy,.program p,.contact{color:#31455a;font-size:clamp(1.065rem,1.4vw,1.22rem);line-height:1.7}
 .copy p{max-width:70ch}
 .linehead,.title{justify-content:space-between;gap:1rem;flex-wrap:wrap}
@@ -187,6 +190,7 @@ footer{background:#061221;color:#c8d4df;padding:3rem 0 1.7rem;font-size:.91rem;l
  .section,.program{padding:2.2rem 0}
  .split,.projects li,.year-block,.contact,.pub-row,.news-item,.pi-card,.news-row{display:flex;flex-direction:column;gap:.9rem;align-items:stretch}
  .split .section-label{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+ .lab-photo{margin-block:.65rem .5rem;flex-basis:100%}
  .section-label h2{margin:0}.linehead{margin-bottom:1.35rem}.linehead h2{font-size:1.5rem}
  .more,.pi-links,.contact,.program p,.copy{font-size:1rem}
  .more{font-size:.94rem}.pub-row,.news-item{gap:.35rem;padding:1.15rem 0}
