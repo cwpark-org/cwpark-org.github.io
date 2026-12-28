@@ -96,6 +96,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .pi-local{display:inline-block;font-size:1.18rem}
 .eyebrow{display:block}
 .pi-body p{margin-top:.55rem;font-size:1.05rem}
+.pi-interests{white-space:pre-line;text-wrap:balance}
 .pi-links{gap:1rem 1.5rem;flex-wrap:wrap;margin-top:1.55rem}
 .biography{padding:1.3rem 0;border-block:1px solid var(--line)}
 summary{font-size:1.12rem;color:var(--ink);font-weight:600;cursor:pointer}

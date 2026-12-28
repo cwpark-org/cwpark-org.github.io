@@ -211,6 +211,7 @@ singletons:
         required: false
       - name: interests
         label: Research interests
+        widget: text
         required: false
       - name: bio
         label: Short biography
