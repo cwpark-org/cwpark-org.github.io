@@ -7,11 +7,11 @@
 
 backend:
   name: github
-  repo: psclab-cmd/psclab-cmd.github.io
+  repo: cwpark-org/cwpark-org.github.io
   branch: main
 
 # The published site, used for the "view site" link in the editor.
-site_url: https://psclab-cmd.github.io/
+site_url: https://cwpark-org.github.io/
 
 # Where uploaded pictures are kept in the repository, and the path the site uses for them.
 media_folder: /assets/img/uploads
