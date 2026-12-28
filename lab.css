@@ -71,8 +71,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .projects{margin-top:2rem}
 .projects li{align-items:baseline;padding:1.5rem 0;font-size:1.13rem;border-top:1px solid var(--line)}
 .projects h3{color:var(--blue);font-size:1.14rem;font-weight:650}
-.project-period,.project-partner{display:block;color:var(--muted);font-size:.98rem;line-height:1.55;margin-top:.55rem}
+.project-period,.project-partner,.project-funding,.project-note{display:block;color:var(--muted);font-size:.98rem;line-height:1.55;margin-top:.55rem}
 .project-period{font-variant-numeric:tabular-nums}
+.project-funding b{font-weight:600;color:var(--ink);display:block}
 .publications .year{font-size:clamp(1.2rem,2vw,1.65rem)}
 .publications .year-block{grid-template-columns:minmax(9rem,18%) minmax(0,1fr)}
 .publications .title{row-gap:1.25rem}
