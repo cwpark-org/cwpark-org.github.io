@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cwpark-org.github.io/sitemap.xml
+Sitemap: https://www.psclab.org/sitemap.xml
