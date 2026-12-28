@@ -172,13 +172,32 @@
       load("members").then(function (data) {
         var members = list(data);
         if (!members.length) { hideGroup(grid); return; }
-        grid.innerHTML = members.map(function (m) {
+        var groups = ["Students", "Researchers", "Teaching assistants", "Administration"];
+        var other = "Other members";
+        var byGroup = new Map();
+        members.forEach(function (m) {
+          var group = groups.indexOf(m.group) >= 0 ? m.group : other;
+          if (!byGroup.has(group)) byGroup.set(group, []);
+          byGroup.get(group).push(m);
+        });
+
+        function memberCard(m) {
           var extra = (m.link && href(m.link) ? extLink(href(m.link), "Profile") : "") +
             (m.email ? '<a href="mailto:' + esc(m.email) + '">Email</a>' : "");
           return '<article class="member">' + avatar(m) +
-            '<p class="role">' + esc(m.role) + "</p><h3>" + esc(m.name) + "</h3>" +
+            '<div class="member-info"><h4>' + esc(m.name) + "</h4>" +
             (m.nameLocal ? '<p class="member-local" lang="ko">' + esc(m.nameLocal) + "</p>" : "") +
-            (extra ? '<p class="member-links">' + extra + "</p>" : "") + "</article>";
+            '<p class="role">' + esc(m.role) + "</p>" +
+            (extra ? '<p class="member-links">' + extra + "</p>" : "") + "</div></article>";
+        }
+
+        grid.innerHTML = groups.concat(other).map(function (name, i) {
+          var people = byGroup.get(name);
+          if (!people) return "";
+          var id = "member-group-" + i;
+          return '<section class="member-group" style="--count:' + people.length + '" aria-labelledby="' + id + '">' +
+            '<h3 id="' + id + '">' + esc(name) + '</h3><div class="member-grid">' +
+            people.map(memberCard).join("") + "</div></section>";
         }).join("");
       }).catch(failed(grid));
     }

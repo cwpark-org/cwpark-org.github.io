@@ -106,7 +106,7 @@ collections:
     label: Members
     label_singular: Member
     icon: group
-    description: Current lab members. They appear on the People page in the order shown here.
+    description: Members appear on the Members page in the order shown within each group.
     file: /data/members.json
     identifier_field: name
     summary: "{{name}} | {{role}}"
@@ -120,9 +120,13 @@ collections:
         label: Name in Korean
         required: false
         hint: Optional. Shown in small type under the name.
+      - name: group
+        label: Member group
+        widget: select
+        options: ["Students", "Researchers", "Teaching assistants", "Administration"]
       - name: role
         label: Position
-        hint: "For example: Postdoctoral Researcher, Ph.D. Student, Researcher, Lab Manager"
+        hint: "For example: Ph.D. Student, Researcher, Teaching Assistant, Lab Secretary"
       - name: photo
         label: Photo
         widget: image
