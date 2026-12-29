@@ -196,7 +196,7 @@
           if (!people) return "";
           var id = "member-group-" + i;
           return '<section class="member-group" style="--count:' + people.length + '" aria-labelledby="' + id + '">' +
-            '<h3 id="' + id + '">' + esc(name) + '</h3><div class="member-grid">' +
+            '<h3 id="' + id + '">' + esc(name === "Teaching assistants" ? "Teaching Assistants / Researchers" : name) + '</h3><div class="member-grid">' +
             people.map(memberCard).join("") + "</div></section>";
         }).join("");
       }).catch(failed(grid));
