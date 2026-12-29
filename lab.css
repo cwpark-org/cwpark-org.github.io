@@ -124,7 +124,8 @@ summary{font-size:1.12rem;color:var(--ink);font-weight:600;cursor:pointer}
 .member-group h3{font-weight:600;color:var(--blue);border-bottom:1px solid var(--line);padding-bottom:.8rem;margin-bottom:1.3rem}
 .member-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.25rem),1fr));gap:2rem var(--gap)}
 .member{min-width:0;overflow-wrap:anywhere}
-.member .avatar{width:min(100%,10.75rem);margin-bottom:.95rem}
+.member .avatar{width:min(100%,10.75rem);margin-bottom:.95rem;overflow:hidden}
+.member .avatar img[src$="/sunjun-park.webp"]{object-position:50% 32%;transform-origin:right top;transform:scale(1.6)}
 .member h4{font-size:1.15rem;margin-bottom:.22rem}
 .member .member-local{margin:0}
 .member .role{font-size:.92rem;margin:.28rem 0 0}
